@@ -9,8 +9,8 @@ on:
       - '.github/workflows/deploy-web.yml'
   workflow_dispatch:
 env:
-  AWS_REGION: ap-south-1
-  ECR_REPOSITORY: the-swagger-web
+  AWS_REGION:  ap-southeast-2
+  ECR_REPOSITORY: swagerr-dev
   ECS_CLUSTER: the-swagger-cluster
   ECS_SERVICE: the-swagger-web-service
   CONTAINER_NAME: the-swagger-web
@@ -37,7 +37,7 @@ jobs:
       - name: Build, tag, and push Web image to ECR
         id: build-image
         env:
-          ECR_REGISTRY: ${{ steps.login-ecr.outputs.registry }}
+          ECR_REGISTRY: 817336027040.dkr.ecr.ap-southeast-2.amazonaws.com/swagerr-dev:latest
         run: |
           IMAGE=$ECR_REGISTRY/$ECR_REPOSITORY:latest
           docker build -f Dockerfile.web -t $IMAGE .
