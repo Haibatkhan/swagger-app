@@ -47,7 +47,7 @@ jobs:
       - name: Download current ECS task definition
         run: |
           aws ecs describe-task-definition \
-            --task-definition the-swagger-web \
+            --task-definition swagger-family \
             --query taskDefinition \
             > task-definition-web-current.json
 
