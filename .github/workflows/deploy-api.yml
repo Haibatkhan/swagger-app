@@ -2,7 +2,7 @@ name: Deploy Swagger API to ECS
 
 on:
   push:
-    branches: [main]
+    branches: [mainnn]
     paths:
       - 'apps/api/**'
       - 'libs/shared/**'
@@ -12,9 +12,9 @@ on:
 env:
   AWS_REGION: ap-southeast-2 
   ECR_REPOSITORY: swagger-api
-  ECS_CLUSTER: the-swagger-cluster
-  ECS_SERVICE: the-swagger-api-service
-  CONTAINER_NAME: the-swagger-api
+  ECS_CLUSTER: swagger-dev
+  ECS_SERVICE: swagger-api-service
+  CONTAINER_NAME: swagger-api
 
 jobs:
   deploy:
@@ -53,7 +53,7 @@ jobs:
       - name: Download current ECS task definition
         run: |
           aws ecs describe-task-definition \
-            --task-definition the-swagger-api \
+            --task-definition  swagger-api \
             --query taskDefinition \
             > task-definition-api-current.json
 
