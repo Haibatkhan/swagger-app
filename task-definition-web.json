@@ -1,5 +1,5 @@
 {
-  "family": "swagger-family",
+  "family": "swagger-api",
   "networkMode": "awsvpc",
   "requiresCompatibilities": ["FARGATE"],
   "cpu": "256",
@@ -8,17 +8,17 @@
   "containerDefinitions": [
     {
       "name": "swagerr-app",
-      "image": "817336027040.dkr.ecr.ap-southeast-2.amazonaws.com/swagerr-dev:latest",
+      "image": "arn:aws:ecs:ap-southeast-2:817336027040:task-definition/swagger-api:latest",
       "essential": true,
       "portMappings": [
         {
-          "containerPort": 4000,
+          "containerPort": 4200,
           "protocol": "tcp"
         }
       ],
       "environment": [
         { "name": "NODE_ENV", "value": "production" },
-        { "name": "PORT", "value": "4000" },
+        { "name": "PORT", "value": "4200" },
         { "name": "HOSTNAME", "value": "0.0.0.0" },
         {
           "name": "NEXT_PUBLIC_API_URL",
@@ -36,7 +36,7 @@
       "healthCheck": {
         "command": [
           "CMD-SHELL",
-          "wget -qO- http://localhost:4000 || exit 1"
+          "wget -qO- http://localhost:4200 || exit 1"
         ],
         "interval": 30,
         "timeout": 5,
