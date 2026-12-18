@@ -1,5 +1,5 @@
 {
-  "family": "the-swagger-api",
+  "family": "swagger-api-service",
   "networkMode": "awsvpc",
   "requiresCompatibilities": ["FARGATE"],
   "cpu": "512",
