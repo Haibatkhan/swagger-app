@@ -1,5 +1,5 @@
 {
-  "family": "swagger-api",
+  "family": "swagger-web-service",
   "networkMode": "awsvpc",
   "requiresCompatibilities": ["FARGATE"],
   "cpu": "256",
@@ -8,7 +8,7 @@
   "containerDefinitions": [
     {
       "name": "swagerr-app",
-      "image": "arn:aws:ecs:ap-southeast-2:817336027040:task-definition/swagger-api:latest",
+      "image": "817336027040.dkr.ecr.ap-southeast-2.amazonaws.com/swagerr-dev:latest",
       "essential": true,
       "portMappings": [
         {
